@@ -1,5 +1,5 @@
 FreeAstro API Specification
-Copyright 2026 FreeAstro API
+Copyright 2026 Gabriel Naulleau
 
 This product includes public API specification text, JSON Schemas, synthetic
 examples, and repository-maintenance tooling licensed under the Apache License,
@@ -10,5 +10,6 @@ does not grant access to the hosted FreeAstro API service, any proprietary
 implementation, calculation engine, algorithm, infrastructure, dataset,
 interpretation corpus, or other material not included in this repository.
 
-The FreeAstro name, logos, and related branding are trademarks or trade dress
-of their respective owner. No trademark rights are granted by the license.
+The FreeAstro, FreeAstro API, and FreeAstroAPI names, logos, and related
+branding are trademarks or trade dress of Gabriel Naulleau. No trademark
+rights are granted by the license.
