@@ -1,5 +1,10 @@
 # FreeAstro API Specification
 
+[![CI](https://github.com/FreeAstroApi/freeastro-api-spec/actions/workflows/validate.yml/badge.svg)](https://github.com/FreeAstroApi/freeastro-api-spec/actions/workflows/validate.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-6BA539.svg)](openapi/freeastro.yaml)
+[![Release](https://img.shields.io/github/v/release/FreeAstroApi/freeastro-api-spec?display_name=tag&sort=semver)](https://github.com/FreeAstroApi/freeastro-api-spec/releases)
+
 This repository contains the public API specification and JSON Schemas for FreeAstro API. It does not contain the FreeAstro backend, calculation engine, infrastructure, proprietary algorithms, or datasets.
 
 The specification is intended for documentation, request and response validation, and client generation. The hosted API at `https://api.freeastroapi.com` remains the official implementation, and access requires a FreeAstro API key supplied through the `x-api-key` header.
@@ -61,6 +66,10 @@ The export script copies only paths listed in `public-spec-export-manifest.json`
 ## Client generation and support
 
 The contract may be used as input to compatible client generators. A generated client is not officially supported unless FreeAstro API explicitly lists it as supported. Publishing this contract does not guarantee the behavior of every generator or generated client.
+
+## Governance and compatibility
+
+Contract changes are reviewed through pull requests and checked for compatibility, security, export-boundary safety, and deterministic generation. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`VERSIONING.md`](VERSIONING.md), and the repository's contract-change issue template before proposing a change.
 
 ## Licensing and trademarks
 
