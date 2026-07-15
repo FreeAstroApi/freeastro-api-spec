@@ -141,7 +141,7 @@ def check_files(root: Path, manifest: dict[str, Any]) -> None:
         relative = path.relative_to(root).as_posix()
         if path.stat().st_size > 500_000:
             raise ValueError(f"File exceeds the public-contract size limit: {relative}")
-        if path.name not in {"LICENSE", "NOTICE"} and path.suffix.lower() not in TEXT_SUFFIXES:
+        if path.name not in {"CODEOWNERS", "LICENSE", "NOTICE"} and path.suffix.lower() not in TEXT_SUFFIXES:
             raise ValueError(f"Unexpected file type: {relative}")
         data = path.read_bytes()
         if b"\x00" in data:

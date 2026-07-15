@@ -1,0 +1,9 @@
+# Public API contract governance
+* @GabrielRw
+
+# Contract, export-boundary, and CI changes require the repository owner.
+/openapi/ @GabrielRw
+/schemas/ @GabrielRw
+/examples/ @GabrielRw
+/public-spec-export-manifest.json @GabrielRw
+/.github/workflows/ @GabrielRw

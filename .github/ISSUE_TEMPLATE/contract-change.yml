@@ -1,0 +1,58 @@
+name: Contract change
+description: Propose an addition, correction, deprecation, or breaking change to the public API contract.
+title: "[Contract]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for public contract proposals. Report vulnerabilities and accidental exposure through a private security advisory.
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change type
+      options:
+        - Additive operation or field
+        - Documentation or example correction
+        - Deprecation
+        - Potentially breaking change
+        - Governance or validation change
+    validations:
+      required: true
+  - type: input
+    id: operations
+    attributes:
+      label: Operations affected
+      description: List public paths and methods only.
+      placeholder: POST /api/v1/example
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed contract change
+      description: Describe the public request, response, schema, or documentation change.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility impact
+      description: Explain effects on existing callers, validators, and generated clients.
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Deprecation or migration plan
+      description: Required for removals, renames, narrowing, or new requirements.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public-boundary checks
+      options:
+        - label: This issue contains no secrets, customer data, production payloads, private URLs, or exploit details.
+          required: true
+        - label: The proposal does not disclose proprietary implementation, algorithms, datasets, or infrastructure.
+          required: true
+        - label: Any examples proposed here are synthetic and minimal.
+          required: true

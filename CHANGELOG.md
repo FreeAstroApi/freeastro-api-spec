@@ -13,3 +13,4 @@ This project follows semantic versioning for repository releases. API operation 
 - Independently authored public request, response, common, and error JSON Schemas.
 - Synthetic validated examples.
 - Strict allowlist export, security scans, linting, consistency checks, and CI.
+- Repository governance templates, compatibility policy, and discoverability metadata.
