@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sky-event.schema.json",
+  "title": "Sky Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "exact_time", "importance"],
+  "properties": {
+    "id": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["moon_ingress", "planet_ingress", "exact_aspect", "retrograde_station", "lunation"]
+    },
+    "title": { "type": "string" },
+    "formulation": { "type": "string" },
+    "exact_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "importance": {
+      "type": "string",
+      "enum": ["daily", "medium", "major"]
+    },
+    "body": { "type": "string" },
+    "sign": { "type": "string" },
+    "bodies": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "aspect": {
+      "type": "string",
+      "enum": ["conjunction", "sextile", "square", "trine", "opposition"]
+    },
+    "angle": {
+      "type": "integer",
+      "enum": [0, 60, 90, 120, 180]
+    },
+    "orb": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["retrograde", "direct"]
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["new_moon", "full_moon"]
+    }
+  }
+}

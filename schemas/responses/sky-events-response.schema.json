@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sky-events-response.schema.json",
+  "title": "Sky Events Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["date", "timezone", "events"],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timezone": { "type": "string" },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/sky-event.schema.json"
+      }
+    }
+  }
+}

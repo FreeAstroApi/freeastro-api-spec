@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "western-sign-request.schema.json",
+  "title": "Western Sign Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["year", "month", "day"],
+  "anyOf": [
+    { "required": ["city"] },
+    { "required": ["lat", "lng"] }
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "default": "Example User",
+      "maxLength": 200
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "month": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 31
+    },
+    "hour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23,
+      "default": 12
+    },
+    "minute": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 59,
+      "default": 0
+    },
+    "time_known": {
+      "type": "boolean",
+      "default": true
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "lng": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "tz_str": {
+      "type": "string",
+      "default": "AUTO"
+    },
+    "house_system": {
+      "type": "string",
+      "enum": ["placidus", "whole_sign", "equal", "regiomontanus", "koch", "porphyry"],
+      "default": "placidus"
+    },
+    "zodiac_type": {
+      "type": "string",
+      "enum": ["tropical", "sidereal"],
+      "default": "tropical"
+    },
+    "sidereal_ayanamsa": {
+      "type": "string",
+      "enum": ["lahiri", "raman", "kp", "fagan_bradley"],
+      "default": "lahiri"
+    }
+  }
+}

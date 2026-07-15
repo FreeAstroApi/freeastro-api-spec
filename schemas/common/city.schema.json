@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "city.schema.json",
+  "title": "City",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "country", "lat", "lng", "timezone", "population"],
+  "properties": {
+    "name": { "type": "string" },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "state": {
+      "type": ["string", "null"]
+    },
+    "lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "lng": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "timezone": { "type": "string" },
+    "population": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

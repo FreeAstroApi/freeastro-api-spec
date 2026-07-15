@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moon-phase-response.schema.json",
+  "title": "Moon Phase Response",
+  "$ref": "../common/moon-phase-record.schema.json"
+}

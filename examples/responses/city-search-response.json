@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "name": "Example City",
+      "country": "ZZ",
+      "state": null,
+      "lat": 0,
+      "lng": 0,
+      "timezone": "Etc/UTC",
+      "population": 1000
+    }
+  ],
+  "count": 1
+}

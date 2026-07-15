@@ -1,0 +1,11 @@
+{
+  "date": "2030-01-01",
+  "timezone": "Etc/UTC",
+  "include_moon": false,
+  "include_exact_hits": true,
+  "include_moon_exact_hits": false,
+  "include_ingresses": true,
+  "include_retrogrades": false,
+  "include_lunations": false,
+  "include_formulation": false
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "western-sign-response.schema.json",
+  "title": "Western Sign Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["point", "sign", "sign_id", "degree", "abs_pos", "house", "interpretation"],
+  "properties": {
+    "point": { "type": "string" },
+    "sign": { "type": "string" },
+    "sign_id": {
+      "type": "string",
+      "enum": ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"]
+    },
+    "degree": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 30
+    },
+    "abs_pos": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 360
+    },
+    "house": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+    },
+    "interpretation": {
+      "type": "null",
+      "description": "Interpretation payloads are not part of this initial public-contract release."
+    }
+  }
+}

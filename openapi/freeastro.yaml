@@ -1,0 +1,468 @@
+openapi: 3.1.0
+info:
+  title: FreeAstro API
+  version: 1.0.0
+  description: >-
+    Public machine-readable contract for selected, reviewed FreeAstro API
+    operations. The hosted FreeAstro API is the official implementation.
+    This contract does not include the backend, calculation engine,
+    infrastructure, proprietary algorithms, or datasets.
+  license:
+    name: Apache License 2.0
+    identifier: Apache-2.0
+servers:
+  - url: https://api.freeastroapi.com
+    description: Hosted FreeAstro API
+tags:
+  - name: Geo
+    description: Public city lookup for customer input flows.
+  - name: Moon
+    description: Baseline Moon phase and calendar fields.
+  - name: Sky Events
+    description: Daily astrology event records for notifications and calendars.
+  - name: Western Signs
+    description: Lightweight Sun, Moon, Rising, and Midheaven placements.
+security:
+  - ApiKeyAuth: []
+paths:
+  /api/v2/geo/search:
+    get:
+      tags:
+        - Geo
+      summary: Search cities
+      description: Search for cities by name prefix for customer-facing autocomplete.
+      operationId: searchCitiesV2
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: City-name prefix. At least two characters.
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 100
+          example: ex
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of results.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+          example: 1
+        - name: country
+          in: query
+          required: false
+          description: Optional ISO 3166-1 alpha-2 country code.
+          schema:
+            type: string
+            pattern: ^[A-Z]{2}$
+          example: ZZ
+      responses:
+        "200":
+          description: Matching cities.
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/responses/city-search-response.schema.json
+              examples:
+                synthetic:
+                  summary: Fictional city result
+                  externalValue: ../examples/responses/city-search-response.json
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/moon/phase:
+    get:
+      tags:
+        - Moon
+      summary: Get a Moon phase
+      description: >-
+        Return baseline Moon phase data for a date-time. Optional rich payloads
+        are outside this initial contract release.
+      operationId: getMoonPhase
+      parameters:
+        - name: date
+          in: query
+          required: false
+          description: ISO 8601 date-time. Defaults to the current time.
+          schema:
+            type: string
+          example: "2030-01-01T12:00:00Z"
+        - name: city
+          in: query
+          required: false
+          description: City name used to resolve coordinates.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+        - name: lat
+          in: query
+          required: false
+          description: Latitude in decimal degrees.
+          schema:
+            type: number
+            minimum: -90
+            maximum: 90
+          example: 0
+        - name: lon
+          in: query
+          required: false
+          description: Longitude in decimal degrees.
+          schema:
+            type: number
+            minimum: -180
+            maximum: 180
+          example: 0
+        - name: tz_str
+          in: query
+          required: false
+          description: IANA timezone name or AUTO.
+          schema:
+            type: string
+            default: AUTO
+          example: Etc/UTC
+      responses:
+        "200":
+          description: Baseline Moon phase record.
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/responses/moon-phase-response.schema.json
+              examples:
+                synthetic:
+                  summary: Synthetic Moon phase record
+                  externalValue: ../examples/responses/moon-phase-response.json
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/moon/month:
+    get:
+      tags:
+        - Moon
+      summary: Get a month of Moon phases
+      description: >-
+        Return one baseline Moon phase record per calendar date. The bundled
+        example is intentionally abbreviated to avoid publishing a bulk output fixture.
+      operationId: getMoonMonth
+      parameters:
+        - name: year
+          in: query
+          required: true
+          description: Four-digit calendar year.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9999
+          example: 2030
+        - name: month
+          in: query
+          required: true
+          description: Calendar month number.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 12
+          example: 1
+        - name: city
+          in: query
+          required: false
+          description: City name used to resolve coordinates.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+        - name: lat
+          in: query
+          required: false
+          description: Latitude in decimal degrees.
+          schema:
+            type: number
+            minimum: -90
+            maximum: 90
+          example: 0
+        - name: lon
+          in: query
+          required: false
+          description: Longitude in decimal degrees.
+          schema:
+            type: number
+            minimum: -180
+            maximum: 180
+          example: 0
+        - name: tz_str
+          in: query
+          required: false
+          description: IANA timezone name or AUTO.
+          schema:
+            type: string
+            default: AUTO
+          example: Etc/UTC
+      responses:
+        "200":
+          description: Baseline Moon phase records for the requested month.
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/responses/moon-month-response.schema.json
+              examples:
+                synthetic:
+                  summary: Abbreviated synthetic month
+                  externalValue: ../examples/responses/moon-month-response.json
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/sky-events:
+    get:
+      tags:
+        - Sky Events
+      summary: Get daily sky events
+      description: Return chronologically ordered astrology events for a local calendar date.
+      operationId: getSkyEvents
+      parameters:
+        - name: date
+          in: query
+          required: true
+          description: Local calendar date.
+          schema:
+            type: string
+            format: date
+          example: "2030-01-01"
+        - name: timezone
+          in: query
+          required: false
+          description: IANA timezone used for local-day boundaries.
+          schema:
+            type: string
+            default: UTC
+          example: Etc/UTC
+        - name: include_moon
+          in: query
+          required: false
+          description: Include Moon sign ingress events.
+          schema:
+            type: boolean
+            default: false
+        - name: include_exact_hits
+          in: query
+          required: false
+          description: Include exact major planetary aspects.
+          schema:
+            type: boolean
+            default: true
+        - name: include_moon_exact_hits
+          in: query
+          required: false
+          description: Include exact Moon aspects.
+          schema:
+            type: boolean
+            default: false
+        - name: include_ingresses
+          in: query
+          required: false
+          description: Include non-Moon sign ingress events.
+          schema:
+            type: boolean
+            default: true
+        - name: include_retrogrades
+          in: query
+          required: false
+          description: Include retrograde and direct stations.
+          schema:
+            type: boolean
+            default: false
+        - name: include_lunations
+          in: query
+          required: false
+          description: Include New Moon and Full Moon events.
+          schema:
+            type: boolean
+            default: false
+        - name: include_formulation
+          in: query
+          required: false
+          description: Include a short notification-ready phrase.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Sky events for the requested local date.
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/responses/sky-events-response.schema.json
+              examples:
+                synthetic:
+                  summary: Synthetic exact-aspect event
+                  externalValue: ../examples/responses/sky-events-response.json
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/western/signs/sun:
+    post:
+      tags:
+        - Western Signs
+      summary: Calculate the Sun sign
+      description: Return the Sun placement for the supplied synthetic or customer-provided birth input.
+      operationId: getWesternSunSign
+      requestBody:
+        $ref: "#/components/requestBodies/WesternSignRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/WesternSignResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/western/signs/moon:
+    post:
+      tags:
+        - Western Signs
+      summary: Calculate the Moon sign
+      description: Return the Moon placement for the supplied synthetic or customer-provided birth input.
+      operationId: getWesternMoonSign
+      requestBody:
+        $ref: "#/components/requestBodies/WesternSignRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/WesternSignResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/western/signs/rising:
+    post:
+      tags:
+        - Western Signs
+      summary: Calculate the Rising sign
+      description: Return the Ascendant placement for the supplied synthetic or customer-provided birth input.
+      operationId: getWesternRisingSign
+      requestBody:
+        $ref: "#/components/requestBodies/WesternSignRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/WesternSignResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/v1/western/signs/midheaven:
+    post:
+      tags:
+        - Western Signs
+      summary: Calculate the Midheaven sign
+      description: Return the Midheaven placement for the supplied synthetic or customer-provided birth input.
+      operationId: getWesternMidheavenSign
+      requestBody:
+        $ref: "#/components/requestBodies/WesternSignRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/WesternSignResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: FreeAstro API key supplied by the customer.
+  requestBodies:
+    WesternSignRequest:
+      description: Minimal public input for a Western sign operation.
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/requests/western-sign-request.schema.json
+          examples:
+            synthetic:
+              summary: Fictional birth input
+              externalValue: ../examples/requests/western-sign-request.json
+  responses:
+    WesternSignResponse:
+      description: Requested point placement.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/responses/western-sign-response.schema.json
+          examples:
+            synthetic:
+              summary: Synthetic Sun placement
+              externalValue: ../examples/responses/western-sign-response.json
+    BadRequest:
+      description: The request is invalid for this operation.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/errors/error-response.schema.json
+          examples:
+            synthetic:
+              summary: Synthetic invalid request
+              externalValue: ../examples/errors/error-response.json
+    Unauthorized:
+      description: The API key is missing or not accepted.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/errors/error-response.schema.json
+    ValidationError:
+      description: One or more request fields failed validation.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/errors/error-response.schema.json
+    RateLimited:
+      description: The request rate is above the caller's current allowance.
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying when supplied.
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/errors/error-response.schema.json

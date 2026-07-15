@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geo-search-query.schema.json",
+  "title": "Geo Search Query",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["q"],
+  "properties": {
+    "q": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "description": "City-name prefix to search."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "Optional two-letter ISO 3166-1 alpha-2 country code."
+    }
+  }
+}

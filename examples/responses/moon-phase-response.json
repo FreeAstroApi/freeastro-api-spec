@@ -1,0 +1,17 @@
+{
+  "timestamp": "2030-01-01T12:00:00Z",
+  "phase": {
+    "name": "Waning Crescent",
+    "phase_angle_deg": 315,
+    "illumination": 0.15,
+    "age_days": 25.8,
+    "distance_km": 384000,
+    "is_waxing": false
+  },
+  "next_phases": {
+    "new_moon": "2030-01-05T12:00:00Z",
+    "first_quarter": "2030-01-12T12:00:00Z",
+    "full_moon": "2030-01-20T12:00:00Z",
+    "last_quarter": "2030-01-28T12:00:00Z"
+  }
+}

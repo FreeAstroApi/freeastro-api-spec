@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moon-phase-record.schema.json",
+  "title": "Moon Phase Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["timestamp", "phase", "next_phases"],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "phase": {
+      "$ref": "moon-phase-data.schema.json"
+    },
+    "next_phases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["new_moon", "first_quarter", "full_moon", "last_quarter"],
+      "properties": {
+        "new_moon": { "type": "string", "format": "date-time" },
+        "first_quarter": { "type": "string", "format": "date-time" },
+        "full_moon": { "type": "string", "format": "date-time" },
+        "last_quarter": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

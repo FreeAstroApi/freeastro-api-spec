@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moon-phase-data.schema.json",
+  "title": "Moon Phase Data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "phase_angle_deg", "illumination", "age_days", "distance_km", "is_waxing"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "enum": [
+        "New Moon",
+        "Waxing Crescent",
+        "First Quarter",
+        "Waxing Gibbous",
+        "Full Moon",
+        "Waning Gibbous",
+        "Last Quarter",
+        "Waning Crescent"
+      ]
+    },
+    "phase_angle_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360
+    },
+    "illumination": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "age_days": {
+      "type": "number",
+      "minimum": 0
+    },
+    "distance_km": {
+      "type": "number",
+      "minimum": 0
+    },
+    "is_waxing": { "type": "boolean" }
+  }
+}

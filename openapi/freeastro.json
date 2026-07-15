@@ -1,0 +1,687 @@
+{
+  "components": {
+    "requestBodies": {
+      "WesternSignRequest": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "synthetic": {
+                "externalValue": "../examples/requests/western-sign-request.json",
+                "summary": "Fictional birth input"
+              }
+            },
+            "schema": {
+              "$ref": "../schemas/requests/western-sign-request.schema.json"
+            }
+          }
+        },
+        "description": "Minimal public input for a Western sign operation.",
+        "required": true
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "synthetic": {
+                "externalValue": "../examples/errors/error-response.json",
+                "summary": "Synthetic invalid request"
+              }
+            },
+            "schema": {
+              "$ref": "../schemas/errors/error-response.schema.json"
+            }
+          }
+        },
+        "description": "The request is invalid for this operation."
+      },
+      "RateLimited": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/errors/error-response.schema.json"
+            }
+          }
+        },
+        "description": "The request rate is above the caller's current allowance.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying when supplied.",
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/errors/error-response.schema.json"
+            }
+          }
+        },
+        "description": "The API key is missing or not accepted."
+      },
+      "ValidationError": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/errors/error-response.schema.json"
+            }
+          }
+        },
+        "description": "One or more request fields failed validation."
+      },
+      "WesternSignResponse": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "synthetic": {
+                "externalValue": "../examples/responses/western-sign-response.json",
+                "summary": "Synthetic Sun placement"
+              }
+            },
+            "schema": {
+              "$ref": "../schemas/responses/western-sign-response.schema.json"
+            }
+          }
+        },
+        "description": "Requested point placement."
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "description": "FreeAstro API key supplied by the customer.",
+        "in": "header",
+        "name": "x-api-key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Public machine-readable contract for selected, reviewed FreeAstro API operations. The hosted FreeAstro API is the official implementation. This contract does not include the backend, calculation engine, infrastructure, proprietary algorithms, or datasets.",
+    "license": {
+      "identifier": "Apache-2.0",
+      "name": "Apache License 2.0"
+    },
+    "title": "FreeAstro API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/moon/month": {
+      "get": {
+        "description": "Return one baseline Moon phase record per calendar date. The bundled example is intentionally abbreviated to avoid publishing a bulk output fixture.",
+        "operationId": "getMoonMonth",
+        "parameters": [
+          {
+            "description": "Four-digit calendar year.",
+            "example": 2030,
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "maximum": 9999,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Calendar month number.",
+            "example": 1,
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "City name used to resolve coordinates.",
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Latitude in decimal degrees.",
+            "example": 0,
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          },
+          {
+            "description": "Longitude in decimal degrees.",
+            "example": 0,
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            }
+          },
+          {
+            "description": "IANA timezone name or AUTO.",
+            "example": "Etc/UTC",
+            "in": "query",
+            "name": "tz_str",
+            "required": false,
+            "schema": {
+              "default": "AUTO",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "synthetic": {
+                    "externalValue": "../examples/responses/moon-month-response.json",
+                    "summary": "Abbreviated synthetic month"
+                  }
+                },
+                "schema": {
+                  "$ref": "../schemas/responses/moon-month-response.schema.json"
+                }
+              }
+            },
+            "description": "Baseline Moon phase records for the requested month."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Get a month of Moon phases",
+        "tags": [
+          "Moon"
+        ]
+      }
+    },
+    "/api/v1/moon/phase": {
+      "get": {
+        "description": "Return baseline Moon phase data for a date-time. Optional rich payloads are outside this initial contract release.",
+        "operationId": "getMoonPhase",
+        "parameters": [
+          {
+            "description": "ISO 8601 date-time. Defaults to the current time.",
+            "example": "2030-01-01T12:00:00Z",
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "City name used to resolve coordinates.",
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Latitude in decimal degrees.",
+            "example": 0,
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          },
+          {
+            "description": "Longitude in decimal degrees.",
+            "example": 0,
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            }
+          },
+          {
+            "description": "IANA timezone name or AUTO.",
+            "example": "Etc/UTC",
+            "in": "query",
+            "name": "tz_str",
+            "required": false,
+            "schema": {
+              "default": "AUTO",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "synthetic": {
+                    "externalValue": "../examples/responses/moon-phase-response.json",
+                    "summary": "Synthetic Moon phase record"
+                  }
+                },
+                "schema": {
+                  "$ref": "../schemas/responses/moon-phase-response.schema.json"
+                }
+              }
+            },
+            "description": "Baseline Moon phase record."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Get a Moon phase",
+        "tags": [
+          "Moon"
+        ]
+      }
+    },
+    "/api/v1/sky-events": {
+      "get": {
+        "description": "Return chronologically ordered astrology events for a local calendar date.",
+        "operationId": "getSkyEvents",
+        "parameters": [
+          {
+            "description": "Local calendar date.",
+            "example": "2030-01-01",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "IANA timezone used for local-day boundaries.",
+            "example": "Etc/UTC",
+            "in": "query",
+            "name": "timezone",
+            "required": false,
+            "schema": {
+              "default": "UTC",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Include Moon sign ingress events.",
+            "in": "query",
+            "name": "include_moon",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include exact major planetary aspects.",
+            "in": "query",
+            "name": "include_exact_hits",
+            "required": false,
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include exact Moon aspects.",
+            "in": "query",
+            "name": "include_moon_exact_hits",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include non-Moon sign ingress events.",
+            "in": "query",
+            "name": "include_ingresses",
+            "required": false,
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include retrograde and direct stations.",
+            "in": "query",
+            "name": "include_retrogrades",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include New Moon and Full Moon events.",
+            "in": "query",
+            "name": "include_lunations",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include a short notification-ready phrase.",
+            "in": "query",
+            "name": "include_formulation",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "synthetic": {
+                    "externalValue": "../examples/responses/sky-events-response.json",
+                    "summary": "Synthetic exact-aspect event"
+                  }
+                },
+                "schema": {
+                  "$ref": "../schemas/responses/sky-events-response.schema.json"
+                }
+              }
+            },
+            "description": "Sky events for the requested local date."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Get daily sky events",
+        "tags": [
+          "Sky Events"
+        ]
+      }
+    },
+    "/api/v1/western/signs/midheaven": {
+      "post": {
+        "description": "Return the Midheaven placement for the supplied synthetic or customer-provided birth input.",
+        "operationId": "getWesternMidheavenSign",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/WesternSignRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/WesternSignResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Calculate the Midheaven sign",
+        "tags": [
+          "Western Signs"
+        ]
+      }
+    },
+    "/api/v1/western/signs/moon": {
+      "post": {
+        "description": "Return the Moon placement for the supplied synthetic or customer-provided birth input.",
+        "operationId": "getWesternMoonSign",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/WesternSignRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/WesternSignResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Calculate the Moon sign",
+        "tags": [
+          "Western Signs"
+        ]
+      }
+    },
+    "/api/v1/western/signs/rising": {
+      "post": {
+        "description": "Return the Ascendant placement for the supplied synthetic or customer-provided birth input.",
+        "operationId": "getWesternRisingSign",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/WesternSignRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/WesternSignResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Calculate the Rising sign",
+        "tags": [
+          "Western Signs"
+        ]
+      }
+    },
+    "/api/v1/western/signs/sun": {
+      "post": {
+        "description": "Return the Sun placement for the supplied synthetic or customer-provided birth input.",
+        "operationId": "getWesternSunSign",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/WesternSignRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/WesternSignResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Calculate the Sun sign",
+        "tags": [
+          "Western Signs"
+        ]
+      }
+    },
+    "/api/v2/geo/search": {
+      "get": {
+        "description": "Search for cities by name prefix for customer-facing autocomplete.",
+        "operationId": "searchCitiesV2",
+        "parameters": [
+          {
+            "description": "City-name prefix. At least two characters.",
+            "example": "ex",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 2,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum number of results.",
+            "example": 1,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Optional ISO 3166-1 alpha-2 country code.",
+            "example": "ZZ",
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "synthetic": {
+                    "externalValue": "../examples/responses/city-search-response.json",
+                    "summary": "Fictional city result"
+                  }
+                },
+                "schema": {
+                  "$ref": "../schemas/responses/city-search-response.schema.json"
+                }
+              }
+            },
+            "description": "Matching cities."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Search cities",
+        "tags": [
+          "Geo"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Hosted FreeAstro API",
+      "url": "https://api.freeastroapi.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Public city lookup for customer input flows.",
+      "name": "Geo"
+    },
+    {
+      "description": "Baseline Moon phase and calendar fields.",
+      "name": "Moon"
+    },
+    {
+      "description": "Daily astrology event records for notifications and calendars.",
+      "name": "Sky Events"
+    },
+    {
+      "description": "Lightweight Sun, Moon, Rising, and Midheaven placements.",
+      "name": "Western Signs"
+    }
+  ]
+}

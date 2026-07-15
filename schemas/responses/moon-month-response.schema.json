@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moon-month-response.schema.json",
+  "title": "Moon Month Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["year", "month", "month_name", "days_in_month", "calendar_basis", "calendar_timezone", "days"],
+  "properties": {
+    "year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "month": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "month_name": { "type": "string" },
+    "days_in_month": {
+      "type": "integer",
+      "minimum": 28,
+      "maximum": 31
+    },
+    "calendar_basis": {
+      "type": "string",
+      "enum": ["local", "utc"]
+    },
+    "calendar_timezone": { "type": "string" },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 31,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["calendar_date", "timestamp", "phase", "next_phases"],
+        "properties": {
+          "calendar_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "phase": {
+            "$ref": "../common/moon-phase-data.schema.json"
+          },
+          "next_phases": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["new_moon", "first_quarter", "full_moon", "last_quarter"],
+            "properties": {
+              "new_moon": { "type": "string", "format": "date-time" },
+              "first_quarter": { "type": "string", "format": "date-time" },
+              "full_moon": { "type": "string", "format": "date-time" },
+              "last_quarter": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

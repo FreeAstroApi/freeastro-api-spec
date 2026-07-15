@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "city-search-response.schema.json",
+  "title": "City Search Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["results", "count"],
+  "properties": {
+    "results": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "../common/city.schema.json"
+      }
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50
+    }
+  }
+}

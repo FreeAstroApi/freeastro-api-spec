@@ -1,0 +1,17 @@
+{
+  "date": "2030-01-01",
+  "timezone": "Etc/UTC",
+  "events": [
+    {
+      "id": "example-event-2030-01-01T12:00:00Z",
+      "type": "exact_aspect",
+      "title": "Example Body A trine Example Body B",
+      "exact_time": "2030-01-01T12:00:00Z",
+      "importance": "medium",
+      "bodies": ["Example Body A", "Example Body B"],
+      "aspect": "trine",
+      "angle": 120,
+      "orb": 0
+    }
+  ]
+}

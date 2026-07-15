@@ -1,0 +1,14 @@
+{
+  "name": "Example User",
+  "year": 2000,
+  "month": 1,
+  "day": 1,
+  "hour": 12,
+  "minute": 0,
+  "time_known": true,
+  "lat": 0,
+  "lng": 0,
+  "tz_str": "Etc/UTC",
+  "house_system": "placidus",
+  "zodiac_type": "tropical"
+}

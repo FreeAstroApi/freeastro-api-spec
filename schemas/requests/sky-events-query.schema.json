@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sky-events-query.schema.json",
+  "title": "Sky Events Query",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["date"],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "UTC",
+      "description": "IANA timezone used for local-day boundaries."
+    },
+    "include_moon": {
+      "type": "boolean",
+      "default": false
+    },
+    "include_exact_hits": {
+      "type": "boolean",
+      "default": true
+    },
+    "include_moon_exact_hits": {
+      "type": "boolean",
+      "default": false
+    },
+    "include_ingresses": {
+      "type": "boolean",
+      "default": true
+    },
+    "include_retrogrades": {
+      "type": "boolean",
+      "default": false
+    },
+    "include_lunations": {
+      "type": "boolean",
+      "default": false
+    },
+    "include_formulation": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

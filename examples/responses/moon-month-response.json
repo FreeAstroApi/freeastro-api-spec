@@ -1,0 +1,28 @@
+{
+  "year": 2030,
+  "month": 1,
+  "month_name": "January",
+  "days_in_month": 31,
+  "calendar_basis": "utc",
+  "calendar_timezone": "Etc/UTC",
+  "days": [
+    {
+      "calendar_date": "2030-01-01",
+      "timestamp": "2030-01-01T00:00:00Z",
+      "phase": {
+        "name": "Waning Crescent",
+        "phase_angle_deg": 312,
+        "illumination": 0.17,
+        "age_days": 25.6,
+        "distance_km": 384000,
+        "is_waxing": false
+      },
+      "next_phases": {
+        "new_moon": "2030-01-05T12:00:00Z",
+        "first_quarter": "2030-01-12T12:00:00Z",
+        "full_moon": "2030-01-20T12:00:00Z",
+        "last_quarter": "2030-01-28T12:00:00Z"
+      }
+    }
+  ]
+}
